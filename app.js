@@ -78,25 +78,17 @@ document.addEventListener('DOMContentLoaded', () => {
       unit: 'days.' 
     },
     { type: 'cmd', text: '> chapter_01 // effortless_comfort' },
-    { type: 'text', text: 'We met in March, and before a full month had passed, you told me you liked me.
-
-I said no—again and again—yet I was too selfish to ever pull away from the warmth you gave.' },
+    { type: 'text', text: 'We met in March, and before a full month had passed, you told me you liked me.\n\nI said no—again and again—yet I was too selfish to ever pull away from the warmth you gave.' },
     { type: 'cmd', text: '> chapter_02 // mid_september' },
-    { type: 'text', text: 'When someone from your campus stepped in and you came to me one last time, I forced myself to let you go.
-
-I didn’t expect it to hurt the way it did.' },
+    { type: 'text', text: 'When someone from your campus stepped in and you came to me one last time, I forced myself to let you go.\n\nI didn’t expect it to hurt the way it did.' },
     { type: 'cmd', text: '> chapter_03 // sleepless_october' },
-    { type: 'text', text: 'For weeks through September and October, sleep rarely came.
-
-I kept wondering what would have happened if my courage had been bigger than my fear.' },
+    { type: 'text', text: 'For weeks through September and October, sleep rarely came.\n\nI kept wondering what would have happened if my courage had been bigger than my fear.' },
     { type: 'cmd', text: '> status: dec_06_2026 // parted_ways' },
     { 
       type: 'highlight', 
-      text: 'This is not a plea to rewind the clock, Nadine.
-Just an amber sunset I kept for you—and the truth I never got to say.' 
+      text: 'This is not a plea to rewind the clock, Nadine.\nJust an amber sunset I kept for you—and the truth I never got to say.' 
     },
-    { type: 'cmd', text: '> rendering bloom_sequence...
-> [01] unwrap the sunset bouquet.' }
+    { type: 'cmd', text: '> rendering bloom_sequence...\n> [01] unwrap the sunset bouquet.' }
   ];
 
   let currentBlockIndex = 0;
