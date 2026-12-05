@@ -1,5 +1,5 @@
-import { BouquetEngine } from './bouquet3d.js';
-import { sound } from './audio.js';
+import { BouquetEngine } from './bouquet3d.js?v=3';
+import { sound } from './audio.js?v=3';
 
 // Calculate days between March 15, 2026 (when we met) and December 6, 2026
 function calculateDaysSinceMarch() {
@@ -9,7 +9,8 @@ function calculateDaysSinceMarch() {
   return Math.floor(diffTime / (1000 * 60 * 60 * 24));
 }
 
-document.addEventListener('DOMContentLoaded', () => {
+function init() {
+  window.__nadineStarted = true;
   const termStream = document.getElementById('term-stream');
   const prologueFooter = document.getElementById('prologue-footer');
   const btnToStudio = document.getElementById('btn-to-studio');
@@ -47,8 +48,9 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('click', unlockAudio, { once: true });
   window.addEventListener('touchstart', unlockAudio, { once: true });
 
-  // Initialize Grounded Amber Sunset Bouquet Engine
-  const engine = new BouquetEngine(canvas, {
+  // Bouquet engine is created lazily & safely, so it can never block the prologue
+  let engine = null;
+  const engineConfig = {
     message: "for you, Nadine ✦",
     state: {
       flowerType: 'sunset_mix',
@@ -59,10 +61,19 @@ document.addEventListener('DOMContentLoaded', () => {
       wrapColor: 'kraft',
       ribbonColor: 'amber'
     }
+  };
+  function getEngine() {
+    if (!engine) engine = new BouquetEngine(canvas, engineConfig);
+    return engine;
+  }
+  // Proxy so all existing `engine.xxx` calls below keep working
+  const engineProxy = new Proxy({}, {
+    get: (_, k) => { const e = getEngine(); const v = e[k]; return typeof v === 'function' ? v.bind(e) : v; },
+    set: (_, k, v) => { getEngine()[k] = v; return true; }
   });
 
   function resizeCanvas() {
-    engine.resize();
+    if (engine) engine.resize();
   }
   window.addEventListener('resize', resizeCanvas);
 
@@ -78,25 +89,17 @@ document.addEventListener('DOMContentLoaded', () => {
       unit: 'days.' 
     },
     { type: 'cmd', text: '> chapter_01 // effortless_comfort' },
-    { type: 'text', text: 'We met in March, and before a full month had passed, you told me you liked me.
-
-I said no—again and again—yet I was too selfish to ever pull away from the warmth you gave.' },
+    { type: 'text', text: 'We met in March, and before a full month had passed, you told me you liked me.\n\nI said no—again and again—yet I was too selfish to ever pull away from the warmth you gave.' },
     { type: 'cmd', text: '> chapter_02 // mid_september' },
-    { type: 'text', text: 'When someone from your campus stepped in and you came to me one last time, I forced myself to let you go.
-
-I didn’t expect it to hurt the way it did.' },
+    { type: 'text', text: 'When someone from your campus stepped in and you came to me one last time, I forced myself to let you go.\n\nI didn’t expect it to hurt the way it did.' },
     { type: 'cmd', text: '> chapter_03 // sleepless_october' },
-    { type: 'text', text: 'For weeks through September and October, sleep rarely came.
-
-I kept wondering what would have happened if my courage had been bigger than my fear.' },
+    { type: 'text', text: 'For weeks through September and October, sleep rarely came.\n\nI kept wondering what would have happened if my courage had been bigger than my fear.' },
     { type: 'cmd', text: '> status: dec_06_2026 // parted_ways' },
     { 
       type: 'highlight', 
-      text: 'This is not a plea to rewind the clock, Nadine.
-Just an amber sunset I kept for you—and the truth I never got to say.' 
+      text: 'This is not a plea to rewind the clock, Nadine.\nJust an amber sunset I kept for you—and the truth I never got to say.' 
     },
-    { type: 'cmd', text: '> rendering bloom_sequence...
-> [01] unwrap the sunset bouquet.' }
+    { type: 'cmd', text: '> rendering bloom_sequence...\n> [01] unwrap the sunset bouquet.' }
   ];
 
   let currentBlockIndex = 0;
@@ -183,13 +186,20 @@ Just an amber sunset I kept for you—and the truth I never got to say.'
     setTimeout(() => {
       viewPrologue.style.display = 'none';
       viewStudio.classList.remove('view-hidden');
-      resizeCanvas();
-      
-      engine.bloomProgress = 0.0;
-      engine.start();
-      engine.triggerBloom(() => {
-        sound.playChime(659.25);
-      });
+      try {
+        engineProxy.resize();
+        engineProxy.bloomProgress = 0.0;
+        engineProxy.start();
+        engineProxy.triggerBloom(() => {
+          sound.playChime(659.25);
+        });
+      } catch (err) {
+        console.error(err);
+        const note = document.createElement('div');
+        note.style.cssText = 'padding:24px;color:#f87171;font-size:12px';
+        note.textContent = '[ERROR] ' + err.message;
+        viewStudio.prepend(note);
+      }
       sound.playChime(440.0);
     }, 700);
   });
@@ -199,7 +209,7 @@ Just an amber sunset I kept for you—and the truth I never got to say.'
   if (btnRebloom) {
     btnRebloom.addEventListener('click', () => {
       sound.playTap();
-      engine.triggerBloom(() => {
+      engineProxy.triggerBloom(() => {
         sound.playChime(659.25);
       });
     });
@@ -228,24 +238,24 @@ Just an amber sunset I kept for you—and the truth I never got to say.'
       sound.playTap();
       flowerChips.forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
-      engine.updateConfig({ flowerType: chip.getAttribute('data-type') });
+      engineProxy.updateConfig({ flowerType: chip.getAttribute('data-type') });
     });
   });
 
   // Flower Count Inc / Dec
   const countDisplay = document.getElementById('flower-count-display');
   document.getElementById('btn-count-inc').addEventListener('click', () => {
-    if (engine.state.flowerCount < 14) {
+    if (engineProxy.state.flowerCount < 14) {
       sound.playTap();
-      engine.updateConfig({ flowerCount: engine.state.flowerCount + 1 });
-      countDisplay.textContent = engine.state.flowerCount;
+      engineProxy.updateConfig({ flowerCount: engineProxy.state.flowerCount + 1 });
+      countDisplay.textContent = engineProxy.state.flowerCount;
     }
   });
   document.getElementById('btn-count-dec').addEventListener('click', () => {
-    if (engine.state.flowerCount > 6) {
+    if (engineProxy.state.flowerCount > 6) {
       sound.playTap();
-      engine.updateConfig({ flowerCount: engine.state.flowerCount - 1 });
-      countDisplay.textContent = engine.state.flowerCount;
+      engineProxy.updateConfig({ flowerCount: engineProxy.state.flowerCount - 1 });
+      countDisplay.textContent = engineProxy.state.flowerCount;
     }
   });
 
@@ -255,7 +265,7 @@ Just an amber sunset I kept for you—and the truth I never got to say.'
     el.addEventListener('click', () => {
       sound.playTap();
       const isActive = el.classList.toggle('on');
-      engine.updateConfig({ [configKey]: isActive });
+      engineProxy.updateConfig({ [configKey]: isActive });
     });
   }
   setupToggle('toggle-baby', 'hasBabyBreath');
@@ -269,7 +279,7 @@ Just an amber sunset I kept for you—and the truth I never got to say.'
       sound.playTap();
       wrapChips.forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
-      engine.updateConfig({ wrapColor: chip.getAttribute('data-wrap') });
+      engineProxy.updateConfig({ wrapColor: chip.getAttribute('data-wrap') });
     });
   });
 
@@ -280,7 +290,7 @@ Just an amber sunset I kept for you—and the truth I never got to say.'
       sound.playTap();
       ribbonChips.forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
-      engine.updateConfig({ ribbonColor: chip.getAttribute('data-ribbon') });
+      engineProxy.updateConfig({ ribbonColor: chip.getAttribute('data-ribbon') });
     });
   });
 
@@ -291,9 +301,9 @@ Just an amber sunset I kept for you—and the truth I never got to say.'
       sound.playTap();
       motionChips.forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
-      engine.motionMode = chip.getAttribute('data-motion');
-      engine.userYaw = 0;
-      engine.rotY = 0;
+      engineProxy.motionMode = chip.getAttribute('data-motion');
+      engineProxy.userYaw = 0;
+      engineProxy.rotY = 0;
     });
   });
 
@@ -304,7 +314,7 @@ Just an amber sunset I kept for you—and the truth I never got to say.'
       sound.playTap();
       speedChips.forEach(c => c.classList.remove('active'));
       chip.classList.add('active');
-      engine.breezeSpeed = parseFloat(chip.getAttribute('data-speed'));
+      engineProxy.breezeSpeed = parseFloat(chip.getAttribute('data-speed'));
     });
   });
 
@@ -324,4 +334,10 @@ Just an amber sunset I kept for you—and the truth I never got to say.'
   if (btnCloseLetterTop) {
     btnCloseLetterTop.addEventListener('click', closeModal);
   }
-});
+}
+
+if (document.readyState === 'loading') {
+  document.addEventListener('DOMContentLoaded', init);
+} else {
+  init();
+}

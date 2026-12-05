@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>For Nadine ✦ | Amber Sunset Bouquet</title>
   <meta name="description" content="A 3D ASCII Amber Sunset Bouquet & Unsent Confession for Nadine">
-  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="style.css?v=3">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌻</text></svg>">
 </head>
 <body>
@@ -200,6 +200,25 @@
   </div>
 
   <!-- App Script Entry -->
-  <script type="module" src="app.js"></script>
+  <!-- Classic (non-module) diagnostic: shows errors on screen if the app fails to start -->
+  <script>
+    (function () {
+      function show(msg) {
+        var s = document.getElementById('term-stream');
+        if (!s) return;
+        var d = document.createElement('div');
+        d.style.cssText = 'color:#f87171;font-size:12px;margin-top:10px;white-space:pre-wrap;user-select:text';
+        d.textContent = '[ERROR] ' + msg;
+        s.appendChild(d);
+      }
+      window.addEventListener('error', function (e) { show(e.message + (e.filename ? ' @ ' + e.filename.split('/').pop() + ':' + e.lineno : '')); });
+      window.addEventListener('unhandledrejection', function (e) { show(String(e.reason && e.reason.message || e.reason)); });
+      setTimeout(function () {
+        if (!window.__nadineStarted) show('app.js did not start. Hard-refresh the page (clear cache), and make sure all files (app.js, audio.js, bouquet3d.js, style.css) are uploaded next to index.html.');
+      }, 4000);
+    })();
+  </script>
+  <noscript><div style="position:fixed;inset:0;z-index:2000;color:#fbbf24;padding:24px">Please enable JavaScript to open this page.</div></noscript>
+  <script type="module" src="app.js?v=3"></script>
 </body>
 </html>
