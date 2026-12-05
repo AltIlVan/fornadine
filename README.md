@@ -1,4 +1,4 @@
-# For Nadine — 3D ASCII Amber Sunset Bouquet & Confession ✨
+# For Nadine: 3D ASCII Amber Sunset Bouquet & Confession ✨
 
 A mobile-friendly, cinematic 3D ASCII flower bouquet and late-night memory log built for **Nadine** (December 6, 2026).
 

@@ -518,7 +518,10 @@ export class BouquetEngine {
     const scale = Math.max(1.0, Math.min((view_rows - 2) / 1.45, (cols - 2) / 2.7));
     const sx_scale = scale * 2.0;
     const cx = cols / 2;
-    const cy = 1 + 0.78 * scale;
+    // Center bouquet + dedication line vertically inside whatever canvas size we have
+    const bouquetRows = 1.45 * scale;
+    const rowOffset = Math.max(0, Math.floor((rows - (bouquetRows + 3)) / 2) - 1);
+    const cy = 1 + rowOffset + 0.78 * scale;
 
     const ca = Math.cos(activeYaw), sa = Math.sin(activeYaw);
     const currentTilt = this.baseTilt + this.userPitch;
@@ -756,7 +759,7 @@ export class BouquetEngine {
 
     // 6. Dedication Message under bouquet
     if (this.message && this.bloomProgress > 0.8) {
-      const mrow = rows - 2;
+      const mrow = Math.min(rows - 2, 1 + rowOffset + Math.ceil(bouquetRows) + 2);
       const start = Math.max(0, Math.floor((cols - this.message.length) / 2));
       const shift = Math.floor(t * 4);
       for (let i = 0; i < this.message.length; i++) {

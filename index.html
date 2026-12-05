@@ -1,11 +1,11 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="id">
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
   <title>For Nadine ✦ | Amber Sunset Bouquet</title>
   <meta name="description" content="A 3D ASCII Amber Sunset Bouquet & Unsent Confession for Nadine">
-  <link rel="stylesheet" href="style.css?v=3">
+  <link rel="stylesheet" href="style.css?v=7">
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌻</text></svg>">
 </head>
 <body>
@@ -52,6 +52,13 @@
 
     <!-- Bottom Interactive Control Sheet -->
     <div class="studio-controls">
+      <!-- Panel handle: hide / show the customizer -->
+      <button id="btn-toggle-panel" class="panel-handle" aria-expanded="true" aria-controls="controls-body">
+        <span class="panel-grip"></span>
+        <span class="panel-handle-text"><span id="panel-toggle-label">Hide customizer</span><span class="panel-chevron">▾</span></span>
+      </button>
+
+      <div class="controls-body" id="controls-body">
       <!-- Tab Bar Navigation -->
       <div class="control-tabs">
         <button class="tab-btn active" data-tab="tab-flower">
@@ -155,6 +162,8 @@
         </div>
       </div>
 
+      </div>
+
       <!-- Main Action: Read Letter for Nadine -->
       <div class="studio-action">
         <button id="btn-reveal-letter" class="reveal-btn">
@@ -167,39 +176,54 @@
   <!-- ==========================================================
        MODAL: CONFESSION LETTER CARD (POETIC, HONEST & LINGERING)
        ========================================================== -->
-  <div id="modal-letter" class="modal-overlay">
+  <div id="modal-letter" class="modal-overlay" role="dialog" aria-modal="true" aria-labelledby="letter-title" aria-hidden="true">
     <div class="letter-card">
-      <div class="letter-header-row">
-        <div class="letter-badge">DEC 06, 2026 // UNSENT TRUTH</div>
-        <button id="btn-close-letter-top" class="letter-close-x" aria-label="Close">✕</button>
-      </div>
-      <div class="letter-title">For Nadine, before the year closes.</div>
-      
-      <div class="letter-body">
-        <p>We met back in March, and somehow, without either of us planning it, we became each other's easiest comfort. Before a full month had even passed, you were brave enough to tell me how you felt—and I pushed you away, over and over.</p>
+      <header class="letter-head">
+        <div class="letter-badge">DEC 06, 2026 // HAPPY BIRTHDAY</div>
+        <button id="btn-close-letter-top" class="letter-close-x" aria-label="Tutup surat">✕</button>
+        <div class="letter-progress" aria-hidden="true"><span id="letter-progress-bar"></span></div>
+      </header>
 
-        <p>That was my selfishness. I hid behind the excuse of <em>"I already said no,"</em> yet I never actually drew the line from my side. I kept leaning into the warmth of having you around, while you were too stubborn to give up on me.</p>
-
-        <p>Then mid-September came. Someone from your campus started pursuing you, and you came to me one last time. That day, I forced myself to finally let you go—and strangely, it broke my heart. Only then did I realize how deeply I had grown attached to the way you cared, and to the quiet parts of my days that always had you in them.</p>
-
-        <div class="stylized-quote">
-          "I wasn't cruel enough to keep you just for the comfort. Love isn't always sunshine and rainbows—and the truth is, I said no out of fear. Fear that I only loved how easy it felt, fear that neither of us was ready for something truly grown, fear that we wouldn't match the emotional depth I had built up in my head. Looking back, maybe I was just arrogant to decide the ending before we ever tried. At the time, my fear was louder than my courage—even though love has always been about having the courage to choose."
+      <div class="letter-scroll" id="letter-scroll" tabindex="0">
+        <h2 class="letter-title" id="letter-title">Untuk Nadine,</h2>
+        <div class="letter-body">
+          <p>Kita bertemu pada bulan Maret. Lucu juga kalau mengingat bagaimana semuanya bermula. Tanpa banyak rencana, tanpa pernah benar-benar menyangka, kita perlahan menjadi bagian dari hari-hari satu sama lain. Seolah-olah, di antara begitu banyak orang yang kita temui, kita kebetulan menemukan seseorang yang begitu mudah diajak pulang, meski hanya lewat percakapan-percakapan sederhana.</p>
+          <p>Belum genap sebulan, kau sudah cukup berani untuk mengatakan apa yang kau rasakan. Sementara aku masih sibuk memahami diriku sendiri, kau justru datang dengan ketulusan yang begitu sederhana. Aku mungkin tidak selalu tahu bagaimana membalasnya, tetapi aku harap kau tahu betapa aku menikmati kehadiranmu saat itu.</p>
+          <p>Terima kasih sudah menjadi seseorang yang begitu menyenangkan untuk dikenal. Untuk percakapan yang kadang tidak punya tujuan, cerita-cerita kecil yang mungkin tidak penting bagi orang lain, dan segala bentuk perhatian yang dahulu terasa begitu biasa, sampai akhirnya aku sadar bahwa tidak semua orang bisa membuat hari terasa seringan itu.</p>
+          <p class="letter-turn">Lalu pertengahan September datang, dan kita mengambil jalan masing-masing.</p>
+          <p>Aneh, ya. Ada hal-hal yang justru baru bisa kita pahami setelah tidak lagi memilikinya. Aku mulai menyadari betapa seringnya namamu hadir dalam hal-hal kecil. Betapa banyak kebiasaan yang ternyata pernah melibatkanmu. Dan betapa seseorang bisa menjadi bagian dari keseharian kita tanpa pernah benar-benar kita sadari kapan tepatnya ia mulai tinggal di sana.</p>
+          <p>Barangkali, selama ini aku terlalu sibuk memikirkan apakah kita akan baik-baik saja jika bersama, sampai lupa menikmati kemungkinan bahwa kita sebenarnya bisa mencoba.</p>
+          <p>Aku punya ketakutan-ketakutan sendiri waktu itu. Takut bahwa aku hanya menyukai nyaman yang kau berikan, bukan benar-benar siap mengenal seseorang sedalam itu. Takut bahwa kita belum cukup dewasa untuk menjaga sesuatu yang sudah terasa begitu baik.</p>
+          <p>Dan mungkin, tanpa kusadari, aku membiarkan ketakutan itu mengambil keputusan untukku.</p>
+          <p class="letter-verse">Seandainya keberanianku<br>sedikit lebih besar daripada ketakutanku,<br>mungkin ada cerita yang berbeda<br>yang sedang kita jalani hari ini.</p>
+          <p class="letter-verse">Namun, aku memilih mengakhiri<br>sesuatu yang bahkan belum sempat<br>kita pelajari cara menjaganya.</p>
+          <p class="letter-verse">Dan sampai sekarang,<br>aku tak pernah benar-benar tahu<br>apakah itu keputusan yang tepat,<br>atau sekadar keputusan<br>yang paling sanggup kuambil saat itu.</p>
+          <p>Sekarang, 6 Desember. Beberapa malam di musim gugur ini, pikiranku sesekali kembali kepadamu. Bukan dengan kesedihan yang selalu meminta jawaban, melainkan dengan semacam kerinduan yang sulit dijelaskan. Ada kenangan yang datang begitu saja, lalu pergi setelah membuatku tersenyum sedikit lebih lama dari biasanya.</p>
+          <p>Nadine, aku tahu saat itu pasti tidak mudah bagimu. Aku tahu mungkin ada banyak malam ketika kau mencoba memahami apa yang sebenarnya terjadi, sementara aku tidak pernah benar-benar memberimu seluruh penjelasan yang pantas kau dapatkan.</p>
+          <p>Tapi ada sesuatu yang ingin kusampaikan, sesuatu yang mungkin tidak pernah sempat kau lihat.</p>
+          <p class="highlight-strong">Aku juga sakit waktu itu, Nadine.</p>
+          <p>Ternyata, mengetahui bahwa sebuah keputusan mungkin adalah yang terbaik tidak serta-merta membuatnya lebih mudah dijalani. Aku juga harus merelakan seseorang yang kehadirannya begitu kusukai. Aku juga harus membiasakan diri dengan hari-hari yang tidak lagi punya tempat untukmu seperti sebelumnya.</p>
+          <p>Aku tidak mengatakan ini untuk mengubah apa pun, apalagi membuat kesedihanmu terasa lebih kecil. Aku hanya ingin kau tahu bahwa kepergian itu bukan sesuatu yang kulalui tanpa kehilangan.</p>
+          <p>Dan terkadang, aku masih bertanya-tanya...</p>
+          <div class="stylized-quote">Nadine, kalau saja kau bisa melihat diriku saat itu, memahami segala hal yang kutakutkan dan semua yang tidak mampu kuucapkan, kira-kira sekarang kita sedang melakukan apa, ya?</div>
+          <p>Mungkin sedang membicarakan hal-hal tidak penting seperti dahulu. Mungkin sedang menertawakan sesuatu yang hanya kita berdua pahami. Atau mungkin, kita tetap menjadi dua orang yang saling mengenal, hanya dengan jarak yang berbeda.</p>
+          <p>Aku tidak tahu. Dan mungkin, untuk sekarang, memang tidak perlu tahu.</p>
+          <p>Aku tidak ingin berpura-pura bahwa semua kemungkinan itu sudah hilang dari pikiranku. Ada bagian kecil dari diriku yang masih bertanya-tanya tentang cerita yang tidak pernah kita tuliskan. Meski aku juga belum tahu apakah suatu hari nanti aku akan cukup berani untuk membacanya kembali.</p>
+          <p class="letter-turn">Untuk saat ini, aku hanya ingin berterima kasih.</p>
+          <p>Terima kasih sudah pernah hadir, sudah pernah begitu baik, dan sudah menjadi bagian dari musim yang akan selalu kuingat dengan hangat.</p>
+          <p>Semoga hari-harimu menyenangkan, Nadine. Semoga kau selalu menemukan alasan untuk tersenyum, bahkan dalam hal-hal paling sederhana.</p>
+          <p class="closing-sign">Dan kalau suatu hari kita kembali mengingat bulan Maret itu, semoga yang pertama kali datang bukanlah bagaimana semuanya berakhir, melainkan betapa menyenangkannya pernah menjadi bagian dari hari-hari satu sama lain.</p>
+          <div class="letter-end" aria-hidden="true">🌻</div>
         </div>
-
-        <p>Now it's December 6th, and we've already walked our separate ways. I don't even know if we were ever in the same boat—only that from September through October, sleep barely came most nights because my mind kept circling back to you, and to the quiet ache of <em>what if I had just been brave enough to choose you?</em></p>
-
-        <p class="highlight-strong">I'm not writing this to demand a second chance—just to finally leave the truth where it belongs.</p>
-
-        <p class="closing-sign">If you were in my shoes back then, knowing everything now... what do you think we really were? — Farell</p>
       </div>
+      <div class="letter-scroll-hint" id="letter-hint" aria-hidden="true">geser ke bawah ↓</div>
 
-      <div class="letter-actions">
-        <button id="btn-close-letter" class="close-modal-btn">Back to the Bouquet</button>
-      </div>
+      <footer class="letter-actions">
+        <button id="btn-close-letter" class="close-modal-btn">Kembali ke Bouquet</button>
+      </footer>
     </div>
   </div>
 
-  <!-- App Script Entry -->
   <!-- Classic (non-module) diagnostic: shows errors on screen if the app fails to start -->
   <script>
     (function () {
@@ -219,6 +243,6 @@
     })();
   </script>
   <noscript><div style="position:fixed;inset:0;z-index:2000;color:#fbbf24;padding:24px">Please enable JavaScript to open this page.</div></noscript>
-  <script type="module" src="app.js?v=3"></script>
+  <script type="module" src="app.js?v=7"></script>
 </body>
 </html>

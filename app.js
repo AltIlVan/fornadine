@@ -1,5 +1,5 @@
-import { BouquetEngine } from './bouquet3d.js?v=3';
-import { sound } from './audio.js?v=3';
+import { BouquetEngine } from './bouquet3d.js?v=7';
+import { sound } from './audio.js?v=7';
 
 // Calculate days between March 15, 2026 (when we met) and December 6, 2026
 function calculateDaysSinceMarch() {
@@ -77,29 +77,45 @@ function init() {
   }
   window.addEventListener('resize', resizeCanvas);
 
+  // Keep canvas crisp & bouquet centered whenever its container changes size
+  const canvasWrapper = document.getElementById('canvas-wrapper');
+  if (window.ResizeObserver) {
+    new ResizeObserver(() => resizeCanvas()).observe(canvasWrapper);
+  }
+
+  // Collapsible customizer panel (bouquet re-centers & grows when hidden)
+  const viewStudioEl = document.getElementById('view-studio');
+  const btnPanel = document.getElementById('btn-toggle-panel');
+  const panelLabel = document.getElementById('panel-toggle-label');
+  btnPanel.addEventListener('click', () => {
+    sound.playTap();
+    const collapsed = viewStudioEl.classList.toggle('panel-collapsed');
+    btnPanel.setAttribute('aria-expanded', String(!collapsed));
+    panelLabel.textContent = collapsed ? 'Show customizer' : 'Hide customizer';
+  });
+
   // --- POETIC ENGLISH PROLOGUE SEQUENCE ---
   const daysElapsed = calculateDaysSinceMarch();
 
   const storyScript = [
     { type: 'cmd', text: '> mounting archive: march_2026 -> dec_06_2026...' },
-    { 
-      type: 'counter', 
-      label: 'Since our paths first crossed in March:', 
-      days: daysElapsed, 
-      unit: 'days.' 
+    {
+      type: 'counter',
+      label: 'Sejak pertama kali kita kenal di bulan Maret:',
+      days: daysElapsed,
+      unit: 'hari.'
     },
-    { type: 'cmd', text: '> chapter_01 // effortless_comfort' },
-    { type: 'text', text: 'We met in March, and before a full month had passed, you told me you liked me.\n\nI said no—again and again—yet I was too selfish to ever pull away from the warmth you gave.' },
-    { type: 'cmd', text: '> chapter_02 // mid_september' },
-    { type: 'text', text: 'When someone from your campus stepped in and you came to me one last time, I forced myself to let you go.\n\nI didn’t expect it to hurt the way it did.' },
-    { type: 'cmd', text: '> chapter_03 // sleepless_october' },
-    { type: 'text', text: 'For weeks through September and October, sleep rarely came.\n\nI kept wondering what would have happened if my courage had been bigger than my fear.' },
-    { type: 'cmd', text: '> status: dec_06_2026 // parted_ways' },
-    { 
-      type: 'highlight', 
-      text: 'This is not a plea to rewind the clock, Nadine.\nJust an amber sunset I kept for you—and the truth I never got to say.' 
+    { type: 'cmd', text: '> chapter_01 // pertama_kenal' },
+    { type: 'text', text: 'Maret itu, tanpa direncanain, aku ketemu seseorang yang bikin hari-hari biasa jadi terasa lebih ringan.\n\nKamu hadir dengan cara yang tulus, dan itu bukan hal kecil buat aku.' },
+    { type: 'cmd', text: '> chapter_02 // hal_hal_kecil' },
+    { type: 'text', text: 'Ngobrol santai, cerita random, ketawa di tengah hari yang capek.\n\nHal-hal kecil itu ternyata nempel banget di ingatanku.' },
+    { type: 'cmd', text: '> chapter_03 // 06_desember' },
+    { type: 'text', text: 'Hari ini kamu nambah satu tahun lagi, dan ada satu hal yang pengen banget aku bilang.' },
+    {
+      type: 'highlight',
+      text: 'Aku ga pernah anggap kamu sepele kok, aku bener2 ngerasa saat2 itu merupakan saat2 yang indah dalam hidupku, aku bener2 bersyukur ketemu kamu.'
     },
-    { type: 'cmd', text: '> rendering bloom_sequence...\n> [01] unwrap the sunset bouquet.' }
+    { type: 'cmd', text: '> happy_birthday, Nadine 🎂\n> rendering bloom_sequence...\n> [01] unwrap the sunset bouquet.' }
   ];
 
   let currentBlockIndex = 0;
@@ -318,22 +334,65 @@ function init() {
     });
   });
 
-  // Reveal Modal
-  btnRevealLetter.addEventListener('click', () => {
+  // --- LETTER MODAL (long-read friendly) ---
+  const letterScroll = document.getElementById('letter-scroll');
+  const letterBar = document.getElementById('letter-progress-bar');
+  const letterHint = document.getElementById('letter-hint');
+  const btnCloseLetterTop = document.getElementById('btn-close-letter-top');
+  let revealObserver = null;
+
+  function updateProgress() {
+    const max = letterScroll.scrollHeight - letterScroll.clientHeight;
+    const pct = max > 0 ? Math.min(100, (letterScroll.scrollTop / max) * 100) : 100;
+    letterBar.style.width = pct + '%';
+    letterHint.classList.toggle('hide', letterScroll.scrollTop > 24 || max <= 0);
+  }
+  letterScroll.addEventListener('scroll', updateProgress, { passive: true });
+
+  function setupReveal() {
+    const items = letterScroll.querySelectorAll('.letter-body > *:not(.letter-end)');
+    if (!('IntersectionObserver' in window)) return;
+    if (revealObserver) revealObserver.disconnect();
+    revealObserver = new IntersectionObserver((entries) => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in');
+          revealObserver.unobserve(en.target);
+        }
+      });
+    }, { root: letterScroll, threshold: 0.12 });
+    items.forEach(el => {
+      el.classList.remove('in');
+      el.classList.add('reveal');
+      revealObserver.observe(el);
+    });
+  }
+
+  function openLetter() {
     sound.playChime(587.33);
     modalLetter.classList.add('show');
-  });
+    modalLetter.setAttribute('aria-hidden', 'false');
+    letterScroll.style.scrollBehavior = 'auto';
+    letterScroll.scrollTop = 0;
+    letterScroll.style.scrollBehavior = '';
+    setupReveal();
+    updateProgress();
+    setTimeout(() => letterScroll.focus({ preventScroll: true }), 350);
+  }
 
   const closeModal = () => {
+    if (!modalLetter.classList.contains('show')) return;
     sound.playTap();
     modalLetter.classList.remove('show');
+    modalLetter.setAttribute('aria-hidden', 'true');
+    btnRevealLetter.focus({ preventScroll: true });
   };
 
+  btnRevealLetter.addEventListener('click', openLetter);
   btnCloseLetter.addEventListener('click', closeModal);
-  const btnCloseLetterTop = document.getElementById('btn-close-letter-top');
-  if (btnCloseLetterTop) {
-    btnCloseLetterTop.addEventListener('click', closeModal);
-  }
+  btnCloseLetterTop.addEventListener('click', closeModal);
+  modalLetter.addEventListener('click', (ev) => { if (ev.target === modalLetter) closeModal(); });
+  document.addEventListener('keydown', (ev) => { if (ev.key === 'Escape') closeModal(); });
 }
 
 if (document.readyState === 'loading') {
