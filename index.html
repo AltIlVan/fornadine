@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover">
+  <title>For Nadine ✦ | Amber Sunset Bouquet</title>
+  <meta name="description" content="A 3D ASCII Amber Sunset Bouquet & Unsent Confession for Nadine">
+  <link rel="stylesheet" href="style.css">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🌻</text></svg>">
+</head>
+<body>
+
+  <!-- Warm Sunset Vignette & Subtle CRT Scanline -->
+  <div class="crt-overlay"></div>
+  <div class="vignette"></div>
+
+  <!-- Top Utilities Bar -->
+  <div class="top-bar">
+    <button id="btn-audio" class="icon-btn" title="Toggle Sound" aria-label="Toggle Sound">🔊</button>
+  </div>
+
+  <!-- ==========================================================
+       VIEW 1: CINEMATIC TERMINAL PROLOGUE
+       ========================================================== -->
+  <main id="view-prologue" class="view-container">
+    <div class="terminal-header">
+      <div><span class="status-dot"></span>MEM_LOG: NADINE_06DEC26.log</div>
+      <div id="sys-clock">00:00:00</div>
+    </div>
+
+    <div class="terminal-body" id="term-stream">
+      <!-- Story Lines injected dynamically with typing animation -->
+    </div>
+
+    <div class="prologue-footer" id="prologue-footer" style="display: none;">
+      <button id="btn-to-studio" class="cyber-btn">
+        <span>[01] UNWRAP THE SUNSET BOUQUET</span>
+        <span>🌻 →</span>
+      </button>
+    </div>
+  </main>
+
+  <!-- ==========================================================
+       VIEW 2: 3D ASCII INTERACTIVE BOUQUET STUDIO
+       ========================================================== -->
+  <section id="view-studio" class="view-container view-hidden">
+    <!-- Top ASCII Viewport with Gentle Sway & Touch Tilt -->
+    <div class="studio-canvas-container" id="canvas-wrapper">
+      <div class="drag-hint">✦ Drag gently to tilt • 3D ASCII</div>
+      <canvas id="bouquet-canvas"></canvas>
+    </div>
+
+    <!-- Bottom Interactive Control Sheet -->
+    <div class="studio-controls">
+      <!-- Tab Bar Navigation -->
+      <div class="control-tabs">
+        <button class="tab-btn active" data-tab="tab-flower">
+          <span>🌻</span>
+          <span>Blooms</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-fillers">
+          <span>✨</span>
+          <span>Embers</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-wrap">
+          <span>🎀</span>
+          <span>Wrap</span>
+        </button>
+        <button class="tab-btn" data-tab="tab-spin">
+          <span>🍃</span>
+          <span>Breeze</span>
+        </button>
+      </div>
+
+      <!-- Tab 1: Flower Selection & Stacking -->
+      <div id="tab-flower" class="tab-content active">
+        <div style="font-size: 11px; color: var(--text-muted);">Choose your sunset arrangement:</div>
+        <div class="chip-group">
+          <button class="chip-btn active" data-type="sunset_mix">🌅 Sunset Mix</button>
+          <button class="chip-btn" data-type="sunflower">🌻 Sunflowers</button>
+          <button class="chip-btn" data-type="dahlia">🏵️ Autumn Dahlias</button>
+          <button class="chip-btn" data-type="lily">⚜️ Twilight Lilies</button>
+          <button class="chip-btn" data-type="tulip">🌷 Amber Tulips</button>
+        </div>
+        <div class="toggle-row" style="margin-top: 4px;">
+          <span>Number of Stems</span>
+          <div style="display: flex; gap: 8px; align-items: center;">
+            <button class="icon-btn" id="btn-count-dec" style="width: 28px; height: 28px;">-</button>
+            <span id="flower-count-display" style="font-weight: bold; min-width: 20px; text-align: center;">11</span>
+            <button class="icon-btn" id="btn-count-inc" style="width: 28px; height: 28px;">+</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 2: Fillers (Baby's Breath, Drifting Petals, Golden Embers) -->
+      <div id="tab-fillers" class="tab-content">
+        <div class="toggle-row">
+          <span>Golden Baby's Breath</span>
+          <div class="toggle-switch on" id="toggle-baby">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <span>Drifting Sunset Petals</span>
+          <div class="toggle-switch on" id="toggle-petals">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <span>Amber Fireflies & Embers</span>
+          <div class="toggle-switch on" id="toggle-sparkles">
+            <div class="toggle-knob"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Tab 3: Paper Wrapping & Ribbon -->
+      <div id="tab-wrap" class="tab-content">
+        <div style="font-size: 11px; color: var(--text-muted);">Bouquet Paper Wrap:</div>
+        <div class="chip-group">
+          <button class="chip-btn active" data-wrap="kraft">📜 Vintage Kraft</button>
+          <button class="chip-btn" data-wrap="espresso">🤎 Dusk Espresso</button>
+          <button class="chip-btn" data-wrap="cream">🤍 Warm Parchment</button>
+          <button class="chip-btn" data-wrap="terracotta">🧱 Terracotta</button>
+        </div>
+        <div style="font-size: 11px; color: var(--text-muted); margin-top: 6px;">Silk Ribbon:</div>
+        <div class="chip-group">
+          <button class="chip-btn active" data-ribbon="amber">🧡 Burnt Amber</button>
+          <button class="chip-btn" data-ribbon="gold">💛 Honey Gold</button>
+          <button class="chip-btn" data-ribbon="crimson">❤️ Deep Rust</button>
+          <button class="chip-btn" data-ribbon="cream">🤍 Ivory Silk</button>
+        </div>
+      </div>
+
+      <!-- Tab 4: Bloom & Breeze Motion Controls -->
+      <div id="tab-spin" class="tab-content">
+        <div class="toggle-row">
+          <span>Replay Petal Bloom</span>
+          <button class="chip-btn active" id="btn-rebloom" style="padding: 6px 12px;">Re-Bloom ✦</button>
+        </div>
+        <div class="toggle-row">
+          <span>Motion Mode</span>
+          <div style="display: flex; gap: 6px;">
+            <button class="chip-btn active" data-motion="sway">Gentle Sway</button>
+            <button class="chip-btn" data-motion="spin">360° Turn</button>
+          </div>
+        </div>
+        <div class="toggle-row">
+          <span>Breeze Intensity</span>
+          <div style="display: flex; gap: 8px;">
+            <button class="chip-btn active" data-speed="0.45">Calm</button>
+            <button class="chip-btn" data-speed="0.85">Breezy</button>
+            <button class="chip-btn" data-speed="1.35">Dusk Wind</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Action: Read Letter for Nadine -->
+      <div class="studio-action">
+        <button id="btn-reveal-letter" class="reveal-btn">
+          <span>Read the Letter for Nadine</span>
+        </button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==========================================================
+       MODAL: CONFESSION LETTER CARD (POETIC, HONEST & LINGERING)
+       ========================================================== -->
+  <div id="modal-letter" class="modal-overlay">
+    <div class="letter-card">
+      <div class="letter-header-row">
+        <div class="letter-badge">DEC 06, 2026 // UNSENT TRUTH</div>
+        <button id="btn-close-letter-top" class="letter-close-x" aria-label="Close">✕</button>
+      </div>
+      <div class="letter-title">For Nadine, before the year closes.</div>
+      
+      <div class="letter-body">
+        <p>We met back in March, and somehow, without either of us planning it, we became each other's easiest comfort. Before a full month had even passed, you were brave enough to tell me how you felt—and I pushed you away, over and over.</p>
+
+        <p>That was my selfishness. I hid behind the excuse of <em>"I already said no,"</em> yet I never actually drew the line from my side. I kept leaning into the warmth of having you around, while you were too stubborn to give up on me.</p>
+
+        <p>Then mid-September came. Someone from your campus started pursuing you, and you came to me one last time. That day, I forced myself to finally let you go—and strangely, it broke my heart. Only then did I realize how deeply I had grown attached to the way you cared, and to the quiet parts of my days that always had you in them.</p>
+
+        <div class="stylized-quote">
+          "I wasn't cruel enough to keep you just for the comfort. Love isn't always sunshine and rainbows—and the truth is, I said no out of fear. Fear that I only loved how easy it felt, fear that neither of us was ready for something truly grown, fear that we wouldn't match the emotional depth I had built up in my head. Looking back, maybe I was just arrogant to decide the ending before we ever tried. At the time, my fear was louder than my courage—even though love has always been about having the courage to choose."
+        </div>
+
+        <p>Now it's December 6th, and we've already walked our separate ways. I don't even know if we were ever in the same boat—only that from September through October, sleep barely came most nights because my mind kept circling back to you, and to the quiet ache of <em>what if I had just been brave enough to choose you?</em></p>
+
+        <p class="highlight-strong">I'm not writing this to demand a second chance—just to finally leave the truth where it belongs.</p>
+
+        <p class="closing-sign">If you were in my shoes back then, knowing everything now... what do you think we really were? — Farell</p>
+      </div>
+
+      <div class="letter-actions">
+        <button id="btn-close-letter" class="close-modal-btn">Back to the Bouquet</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- App Script Entry -->
+  <script type="module" src="app.js"></script>
+</body>
+</html>

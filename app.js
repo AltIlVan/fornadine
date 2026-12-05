@@ -1,0 +1,327 @@
+import { BouquetEngine } from './bouquet3d.js';
+import { sound } from './audio.js';
+
+// Calculate days between March 15, 2026 (when we met) and December 6, 2026
+function calculateDaysSinceMarch() {
+  const startDate = new Date(2026, 2, 15); // March 15, 2026
+  const targetDate = new Date(2026, 11, 6); // December 6, 2026
+  const diffTime = Math.abs(targetDate.getTime() - startDate.getTime());
+  return Math.floor(diffTime / (1000 * 60 * 60 * 24));
+}
+
+document.addEventListener('DOMContentLoaded', () => {
+  const termStream = document.getElementById('term-stream');
+  const prologueFooter = document.getElementById('prologue-footer');
+  const btnToStudio = document.getElementById('btn-to-studio');
+  const viewPrologue = document.getElementById('view-prologue');
+  const viewStudio = document.getElementById('view-studio');
+  const canvas = document.getElementById('bouquet-canvas');
+  const btnAudio = document.getElementById('btn-audio');
+  const sysClock = document.getElementById('sys-clock');
+
+  // Modal elements
+  const modalLetter = document.getElementById('modal-letter');
+  const btnRevealLetter = document.getElementById('btn-reveal-letter');
+  const btnCloseLetter = document.getElementById('btn-close-letter');
+
+  // Clock in terminal header
+  function updateClock() {
+    const d = new Date();
+    sysClock.textContent = d.toTimeString().split(' ')[0];
+  }
+  setInterval(updateClock, 1000);
+  updateClock();
+
+  // Audio Toggle
+  btnAudio.addEventListener('click', () => {
+    sound.init();
+    const muted = sound.toggleMute();
+    btnAudio.textContent = muted ? '🔇' : '🔊';
+  });
+
+  // Start Ambient Music on First User Interaction
+  const unlockAudio = () => {
+    sound.init();
+    sound.startAmbientMusic();
+  };
+  window.addEventListener('click', unlockAudio, { once: true });
+  window.addEventListener('touchstart', unlockAudio, { once: true });
+
+  // Initialize Grounded Amber Sunset Bouquet Engine
+  const engine = new BouquetEngine(canvas, {
+    message: "for you, Nadine ✦",
+    state: {
+      flowerType: 'sunset_mix',
+      flowerCount: 11,
+      hasBabyBreath: true,
+      hasSparkles: true,
+      hasPetals: true,
+      wrapColor: 'kraft',
+      ribbonColor: 'amber'
+    }
+  });
+
+  function resizeCanvas() {
+    engine.resize();
+  }
+  window.addEventListener('resize', resizeCanvas);
+
+  // --- POETIC ENGLISH PROLOGUE SEQUENCE ---
+  const daysElapsed = calculateDaysSinceMarch();
+
+  const storyScript = [
+    { type: 'cmd', text: '> mounting archive: march_2026 -> dec_06_2026...' },
+    { 
+      type: 'counter', 
+      label: 'Since our paths first crossed in March:', 
+      days: daysElapsed, 
+      unit: 'days.' 
+    },
+    { type: 'cmd', text: '> chapter_01 // effortless_comfort' },
+    { type: 'text', text: 'We met in March, and before a full month had passed, you told me you liked me.
+
+I said no—again and again—yet I was too selfish to ever pull away from the warmth you gave.' },
+    { type: 'cmd', text: '> chapter_02 // mid_september' },
+    { type: 'text', text: 'When someone from your campus stepped in and you came to me one last time, I forced myself to let you go.
+
+I didn’t expect it to hurt the way it did.' },
+    { type: 'cmd', text: '> chapter_03 // sleepless_october' },
+    { type: 'text', text: 'For weeks through September and October, sleep rarely came.
+
+I kept wondering what would have happened if my courage had been bigger than my fear.' },
+    { type: 'cmd', text: '> status: dec_06_2026 // parted_ways' },
+    { 
+      type: 'highlight', 
+      text: 'This is not a plea to rewind the clock, Nadine.
+Just an amber sunset I kept for you—and the truth I never got to say.' 
+    },
+    { type: 'cmd', text: '> rendering bloom_sequence...
+> [01] unwrap the sunset bouquet.' }
+  ];
+
+  let currentBlockIndex = 0;
+
+  function typeText(element, text, speed = 24, onComplete) {
+    let i = 0;
+    const interval = setInterval(() => {
+      element.textContent += text[i];
+      if (i % 3 === 0) sound.playTypeSound();
+      i++;
+      termStream.scrollTop = termStream.scrollHeight;
+      if (i >= text.length) {
+        clearInterval(interval);
+        if (onComplete) onComplete();
+      }
+    }, speed);
+  }
+
+  function runNextStoryBlock() {
+    if (currentBlockIndex >= storyScript.length) {
+      prologueFooter.style.display = 'block';
+      sound.playChime(587.33); // D5 warm chime
+      return;
+    }
+
+    const item = storyScript[currentBlockIndex];
+    currentBlockIndex++;
+
+    if (item.type === 'cmd') {
+      const p = document.createElement('div');
+      p.className = 'term-cmd';
+      termStream.appendChild(p);
+      typeText(p, item.text, 20, () => {
+        setTimeout(runNextStoryBlock, 450);
+      });
+    } else if (item.type === 'counter') {
+      const box = document.createElement('div');
+      box.className = 'term-counter-box';
+      box.innerHTML = `<div>${item.label}</div><div class="counter-days">0</div><div>${item.unit}</div>`;
+      termStream.appendChild(box);
+      termStream.scrollTop = termStream.scrollHeight;
+
+      sound.playChime(440.0);
+
+      const counterEl = box.querySelector('.counter-days');
+      let currentVal = 0;
+      const targetVal = item.days;
+      const step = Math.max(1, Math.floor(targetVal / 32));
+      const countTimer = setInterval(() => {
+        currentVal += step;
+        if (currentVal >= targetVal) {
+          currentVal = targetVal;
+          clearInterval(countTimer);
+          setTimeout(runNextStoryBlock, 750);
+        }
+        counterEl.textContent = currentVal.toLocaleString('en-US');
+      }, 28);
+    } else if (item.type === 'highlight') {
+      const p = document.createElement('div');
+      p.className = 'term-text term-highlight';
+      termStream.appendChild(p);
+      sound.playChime(523.25);
+      typeText(p, item.text, 30, () => {
+        setTimeout(runNextStoryBlock, 850);
+      });
+    } else {
+      const p = document.createElement('div');
+      p.className = 'term-text';
+      termStream.appendChild(p);
+      typeText(p, item.text, 24, () => {
+        setTimeout(runNextStoryBlock, 700);
+      });
+    }
+  }
+
+  setTimeout(() => {
+    runNextStoryBlock();
+  }, 550);
+
+  // Transition from Prologue to 3D Bouquet Studio with Bloom
+  btnToStudio.addEventListener('click', () => {
+    sound.playTap();
+    viewPrologue.classList.add('view-hidden');
+    setTimeout(() => {
+      viewPrologue.style.display = 'none';
+      viewStudio.classList.remove('view-hidden');
+      resizeCanvas();
+      
+      engine.bloomProgress = 0.0;
+      engine.start();
+      engine.triggerBloom(() => {
+        sound.playChime(659.25);
+      });
+      sound.playChime(440.0);
+    }, 700);
+  });
+
+  // Re-bloom Button
+  const btnRebloom = document.getElementById('btn-rebloom');
+  if (btnRebloom) {
+    btnRebloom.addEventListener('click', () => {
+      sound.playTap();
+      engine.triggerBloom(() => {
+        sound.playChime(659.25);
+      });
+    });
+  }
+
+  // --- STUDIO CONTROLS ---
+  const tabBtns = document.querySelectorAll('.tab-btn');
+  const tabContents = document.querySelectorAll('.tab-content');
+
+  tabBtns.forEach(btn => {
+    btn.addEventListener('click', () => {
+      sound.playTap();
+      tabBtns.forEach(b => b.classList.remove('active'));
+      tabContents.forEach(c => c.classList.remove('active'));
+
+      btn.classList.add('active');
+      const target = btn.getAttribute('data-tab');
+      document.getElementById(target).classList.add('active');
+    });
+  });
+
+  // Flower Type Selection
+  const flowerChips = document.querySelectorAll('[data-type]');
+  flowerChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      sound.playTap();
+      flowerChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      engine.updateConfig({ flowerType: chip.getAttribute('data-type') });
+    });
+  });
+
+  // Flower Count Inc / Dec
+  const countDisplay = document.getElementById('flower-count-display');
+  document.getElementById('btn-count-inc').addEventListener('click', () => {
+    if (engine.state.flowerCount < 14) {
+      sound.playTap();
+      engine.updateConfig({ flowerCount: engine.state.flowerCount + 1 });
+      countDisplay.textContent = engine.state.flowerCount;
+    }
+  });
+  document.getElementById('btn-count-dec').addEventListener('click', () => {
+    if (engine.state.flowerCount > 6) {
+      sound.playTap();
+      engine.updateConfig({ flowerCount: engine.state.flowerCount - 1 });
+      countDisplay.textContent = engine.state.flowerCount;
+    }
+  });
+
+  // Toggle Switches (Fillers)
+  function setupToggle(elementId, configKey) {
+    const el = document.getElementById(elementId);
+    el.addEventListener('click', () => {
+      sound.playTap();
+      const isActive = el.classList.toggle('on');
+      engine.updateConfig({ [configKey]: isActive });
+    });
+  }
+  setupToggle('toggle-baby', 'hasBabyBreath');
+  setupToggle('toggle-petals', 'hasPetals');
+  setupToggle('toggle-sparkles', 'hasSparkles');
+
+  // Paper Wrap Selection
+  const wrapChips = document.querySelectorAll('[data-wrap]');
+  wrapChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      sound.playTap();
+      wrapChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      engine.updateConfig({ wrapColor: chip.getAttribute('data-wrap') });
+    });
+  });
+
+  // Ribbon Color Selection
+  const ribbonChips = document.querySelectorAll('[data-ribbon]');
+  ribbonChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      sound.playTap();
+      ribbonChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      engine.updateConfig({ ribbonColor: chip.getAttribute('data-ribbon') });
+    });
+  });
+
+  // Motion Mode (Gentle Sway vs 360 Turn)
+  const motionChips = document.querySelectorAll('[data-motion]');
+  motionChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      sound.playTap();
+      motionChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      engine.motionMode = chip.getAttribute('data-motion');
+      engine.userYaw = 0;
+      engine.rotY = 0;
+    });
+  });
+
+  // Breeze Speed
+  const speedChips = document.querySelectorAll('[data-speed]');
+  speedChips.forEach(chip => {
+    chip.addEventListener('click', () => {
+      sound.playTap();
+      speedChips.forEach(c => c.classList.remove('active'));
+      chip.classList.add('active');
+      engine.breezeSpeed = parseFloat(chip.getAttribute('data-speed'));
+    });
+  });
+
+  // Reveal Modal
+  btnRevealLetter.addEventListener('click', () => {
+    sound.playChime(587.33);
+    modalLetter.classList.add('show');
+  });
+
+  const closeModal = () => {
+    sound.playTap();
+    modalLetter.classList.remove('show');
+  };
+
+  btnCloseLetter.addEventListener('click', closeModal);
+  const btnCloseLetterTop = document.getElementById('btn-close-letter-top');
+  if (btnCloseLetterTop) {
+    btnCloseLetterTop.addEventListener('click', closeModal);
+  }
+});
